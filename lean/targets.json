@@ -24,6 +24,30 @@
           "value": "这一分类确定了这两族幺半群中哪些乘法表含有横截集。"
         }
       },
+      "review": {
+        "boundary_cases": "The positive-degree domain includes 1, 2, 3 and 4. The classification includes 1 and 4, excludes 2 and 3, and leaves degree zero outside the domain. Components confined to the middle row do not enter the product partition.",
+        "correspondence": {
+          "conclusion": "For each n in scope, the Brauer monoid and the partial Brauer monoid each admit a complete mapping if and only if n equals one or is at least four.",
+          "correspondence": "The setoid classes and the exterior restriction of the three-row generated equivalence relation represent the paper’s diagrams and product. Two bijections and a pointwise equation implement its complete-mapping definition.",
+          "definitions": "Section 1, p. 2 gives α and the orthomorphism x ↦ x · α(x). Section 8.2, pp. 38–39 gives diagram stacking. Problem 15.11 points to [8, §2.2] for the two carriers.",
+          "hypotheses": "The target quantifies over n in the natural numbers with 1 ≤ n. Each family is defined on two rows of n vertices with the corresponding block size rule.",
+          "reviewer": "site-review-pj6HJ357cllgr7iVKbxV9RvX2w6wazbV15EyiYot0WA",
+          "scope": "The target formalizes the whole-monoid existence question in the final sentence. The preceding questions concern classification of individual mappings and the proper factors in ranks two and three.",
+          "source_statement": "The last sentence of Problem 15.11 on p. 61 asks for the degrees for which the whole monoid has a complete mapping, with both diagram monoids named in the opening sentence."
+        },
+        "dependencies": "The frozen Target.lean imports Mathlib and defines the diagram product and complete-mapping existence directly. The source review identifies the paper’s own definitions and treats the fixed TrureTuring declaration as the separately credited proof.",
+        "domains": "The diagrams are partitions of Bool × Fin n and are represented by its setoids. Maps have the chosen full carrier, Brauer or partial Brauer, as both domain and codomain.",
+        "evidence": {
+          "audit_sha256": "8f5ad45f2c0d271e1b9cd22275b4904585fcb2d01e96833b0cdd1ae8dc0e4ef1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6aa346a601c85316203c68199d0c4ea424074774d3d3e44c3af933b604c53fec"
+        },
+        "nonvacuity": "At every positive degree pairing each column across the rows gives the identity diagram in each carrier. Partial Brauer also admits singletons, and the classification takes different values at degrees one and two.",
+        "preparer": "site-publication-fc0b3b68bc692dea493da05e99e2a9e4012a83b3",
+        "reviewer": "site-review-pj6HJ357cllgr7iVKbxV9RvX2w6wazbV15EyiYot0WA",
+        "source_sha256": "908233562ce0365c4479f5cba3c70445bb0d89d97e9a83e59a3fe920f04bdbba",
+        "target_digest": "731364d907a2200488ee5f08eaeffb5ad80985b54608817f2887d5e1d376672b"
+      },
       "source": {
         "authors": [
           "João Araújo",
@@ -38,7 +62,7 @@
         "revision": "fc0b3b68bc692dea493da05e99e2a9e4012a83b3",
         "sha256": "908233562ce0365c4479f5cba3c70445bb0d89d97e9a83e59a3fe920f04bdbba"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "731364d907a2200488ee5f08eaeffb5ad80985b54608817f2887d5e1d376672b"
     }
   }

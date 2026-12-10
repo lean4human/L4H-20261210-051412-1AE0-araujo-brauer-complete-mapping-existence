@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Degree zero is outside the stipulated positive-degree problem. Degrees one, two, three, and all larger degrees satisfy the domain condition.",
+      "clause": "positive-degree",
+      "conclusion": "For each positive degree the implication has both existence equivalences as its conclusion, so the two monoids are classified separately at that degree.",
+      "definitions": "The degree is the number of positions in each of the two rows. Fin n represents those positions by zero-based indices without changing the size.",
+      "dependencies": "The target uses natural-number order and Fin from Mathlib to represent the positive degree and its row positions.",
+      "hypotheses": "The only degree restriction is 1 ≤ n. Both families are tested for every such n, with no parity or rank hypothesis.",
+      "nonvacuity": "The positive-degree antecedent holds at n = 1 and n = 2, and the paired-column identity diagram exists at each positive degree.",
+      "quantifiers": "The leading universal quantifier ranges over natural numbers and its implication restricts both requested classifications to every degree at least one.",
+      "scope_and_credit": "The paper asks which degrees work in the final sentence of Problem 15.11. The frozen statement makes the positive-degree scope of that question explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton class violates the size condition. At degree one the only admitted partition pairs the two vertices.",
+      "clause": "brauer-carrier",
+      "conclusion": "The first equivalence tests existence on the subtype of these partitions, which is the entire Brauer monoid of degree n.",
+      "definitions": "A Setoid gives a partition of the two rows. The subtype counted by blockSize is the equivalence class of the specified vertex.",
+      "dependencies": "The class-size test uses Nat.card on a subtype of the finite set Bool × Fin n, with p.r the underlying setoid relation.",
+      "hypotheses": "The Brauer carrier requires size exactly two for every class, allowing both rows to contribute to a block as in the diagram definition.",
+      "nonvacuity": "Pairing the two vertices of each column supplies an admitted identity diagram for every positive degree.",
+      "quantifiers": "For each positive n and each diagram, the condition examines every vertex of Bool × Fin n and thereby every block of the partition.",
+      "scope_and_credit": "Problem 15.11 refers to [8, §2.2] for the two monoid definitions. This clause identifies the Brauer carrier within the whole-monoid existence subquestion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The all-singleton diagram is admitted, and a class of three vertices is excluded. At degree one both the singleton partition and the paired partition are admitted.",
+      "clause": "partial-brauer-carrier",
+      "conclusion": "The second existence equivalence uses the entire partial Brauer subtype, including diagrams that violate the exact-size-two condition.",
+      "definitions": "The bound is applied to equivalence classes of a setoid. Each class contains its chosen vertex by reflexivity, so at most two means one or two.",
+      "dependencies": "The carrier reuses the same finite blockSize computation as Brauer, with the comparison changed from equality to a natural-number upper bound.",
+      "hypotheses": "The partial Brauer carrier admits all diagrams in which each block has size one or two, with no restriction on how many singletons occur.",
+      "nonvacuity": "The paired-column identity diagram and the all-singleton diagram both satisfy the bound at every positive degree.",
+      "quantifiers": "For each positive n the cardinality bound is imposed at every vertex of the same two-row set as in the Brauer case.",
+      "scope_and_credit": "The partial Brauer monoid is the second monoid named in the paper at Problem 15.11. The existence clause quantifies over its full diagram carrier.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A component confined to row 1 contributes no exterior class under comap. Any exterior vertex still belongs to its exterior component even when that component is a singleton.",
+      "clause": "diagram-product",
+      "conclusion": "The result is precisely the exterior partition formed by connectivity through the glued middle row, in the multiplication order required by the complete mapping.",
+      "definitions": "The embeddings use rows 0 and 1 for p, 1 and 2 for q, and 0 and 2 for the exterior. EqvGen joins their edges into components and comap restricts to exterior vertices.",
+      "dependencies": "The target gives the product explicitly with Mathlib Setoid.comap and Relation.EqvGen.setoid. The frozen target makes no input choice of a monoid instance.",
+      "hypotheses": "The two middle copies have the same Fin n indices and are identified column by column. The equation in HasCompleteMapping puts x in p and α(x) in q.",
+      "nonvacuity": "Both diagram carriers contain the paired-column identity partition, so there are admissible inputs and the multiplication condition can be instantiated.",
+      "quantifiers": "For each n the product is defined for any two partitions p and q. Each edge is induced by a related pair of vertices in one of the factors.",
+      "scope_and_credit": "The paper gives the gluing convention in §8.2 and cites [8, §2.2] for the diagram submonoids in the introduction to Problem 15.11.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton diagram carrier still has a meaningful pair of bijection conditions. On the partial Brauer carrier singleton blocks remain admissible under the same definition.",
+      "clause": "complete-mapping",
+      "conclusion": "A complete mapping yields θ by multiplication, and conversely the supplied θ witnesses bijectivity of that same product map.",
+      "definitions": "Both witnesses are bijections. The pointwise equality on underlying setoids and subtype extensionality identify θ with the map x ↦ x · α(x).",
+      "dependencies": "The definition uses Mathlib Function.Bijective and the frozen partitionProduct, with equality on subtype values making the readout independent of proof fields.",
+      "hypotheses": "The only mapping conditions are the two bijections and the displayed product law, with all domain and codomain elements in the chosen diagram carrier.",
+      "nonvacuity": "Existence of witnesses is a separate test at each degree. The admitted identity diagram supplies an element of each carrier, so the universal product law is meaningful.",
+      "quantifiers": "Existential witnesses α and θ are endomaps of the same full diagram subtype, and their product equation holds universally at every diagram x.",
+      "scope_and_credit": "Section 1, page 2 defines complete mapping and orthomorphism with maps acting on the right. In function notation the left factor is x and the right factor is α(x).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degrees two and three are the only excluded positive degrees, and degree four is included. Degree zero lies outside both equivalences.",
+      "clause": "whole-monoid-classification",
+      "conclusion": "The forward implications exclude all other positive degrees. The reverse implications assert existence for each monoid at degree one and at every degree at least four.",
+      "definitions": "The left sides use HasCompleteMapping with the exact-size-two and at-most-two predicates respectively. The common right side is n = 1 ∨ 4 ≤ n.",
+      "dependencies": "The frozen target uses Mathlib and the local diagram definitions. The fixed TrureTuring result supplies the two equivalences and witnesses of the source structures for the proof PR.",
+      "hypotheses": "Each classification works under positivity alone. No restriction to a proper factor, shared witness, or a selected diagram rank is imposed.",
+      "nonvacuity": "The positive-degree domain and both diagram carriers are inhabited. The RHS accepts n = 1 and rejects n = 2, so it states a genuine classification.",
+      "quantifiers": "For every n at least one, the target conjoins two equivalences, each quantifying its own complete mapping over its own whole diagram monoid.",
+      "scope_and_credit": "The paper asks for the degrees in the final sentence of Problem 15.11. The fixed upstream theorem gives the numerical answer. The first two sentences are separate scope.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6aa346a601c85316203c68199d0c4ea424074774d3d3e44c3af933b604c53fec",
+  "repository": "lean4human/L4H-20261210-051412-1AE0-araujo-brauer-complete-mapping-existence",
+  "reviewer_operation": "site-review-pj6HJ357cllgr7iVKbxV9RvX2w6wazbV15EyiYot0WA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The final sentence on p. 61 asks which degrees admit a complete mapping of each whole monoid. The surrounding paragraph names the two diagram carriers. Section 1 supplies the complete-mapping definition and §8.2 fixes the product order. The six anchored clauses cover the positive-degree domain, both carrier restrictions, the gluing product with its factor order, the two bijections, and both directions of each existence equivalence. The numerical answer is credited to the fixed TrureTuring proof. The individual-mapping and proper-factor questions occupy the first two sentences of Problem 15.11 and have separate scope.",
+  "source_digest": "908233562ce0365c4479f5cba3c70445bb0d89d97e9a83e59a3fe920f04bdbba",
+  "target_id": "proposition"
+}
