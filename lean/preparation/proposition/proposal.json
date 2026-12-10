@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The degree $n$ is a positive integer.",
+      "id": "positive-degree",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a positive integer $n$, let $\\mathcal B_n$ be the Brauer monoid of partitions of two rows of $n$ vertices into blocks of size two.",
+      "id": "brauer-carrier",
+      "lean_fragment": "noncomputable def BrauerMappingProblem.blockSize {n : ℕ}\n    (p : Setoid (Bool × Fin n)) (x : Bool × Fin n) : ℕ :=\n  Nat.card {y : Bool × Fin n // p.r x y}\n\ndef BrauerMappingProblem.IsBrauer {n : ℕ} (p : Setoid (Bool × Fin n)) : Prop :=\n  ∀ x : Bool × Fin n, BrauerMappingProblem.blockSize p x = 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\mathcal{PB}_n$ be the partial Brauer monoid, whose blocks have size one or two.",
+      "id": "partial-brauer-carrier",
+      "lean_fragment": "def BrauerMappingProblem.IsPartialBrauer {n : ℕ} (p : Setoid (Bool × Fin n)) : Prop :=\n  ∀ x : Bool × Fin n, BrauerMappingProblem.blockSize p x ≤ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "To multiply two diagrams, place the first above the second, identify the middle rows pointwise, and restrict the resulting connected components to the two outer rows, discarding empty intersections.",
+      "id": "diagram-product",
+      "lean_fragment": "def BrauerMappingProblem.firstRowEmbedding {n : ℕ} (x : Bool × Fin n) : Fin 3 × Fin n :=\n  (if x.1 then 1 else 0, x.2)\n\ndef BrauerMappingProblem.secondRowEmbedding {n : ℕ} (x : Bool × Fin n) : Fin 3 × Fin n :=\n  (if x.1 then 2 else 1, x.2)\n\ndef BrauerMappingProblem.outerRowEmbedding {n : ℕ} (x : Bool × Fin n) : Fin 3 × Fin n :=\n  (if x.1 then 2 else 0, x.2)\n\ndef BrauerMappingProblem.productEdge {n : ℕ} (p q : Setoid (Bool × Fin n))\n    (u v : Fin 3 × Fin n) : Prop :=\n  (∃ x y : Bool × Fin n,\n    BrauerMappingProblem.firstRowEmbedding x = u ∧\n    BrauerMappingProblem.firstRowEmbedding y = v ∧ p.r x y) ∨\n  (∃ x y : Bool × Fin n,\n    BrauerMappingProblem.secondRowEmbedding x = u ∧\n    BrauerMappingProblem.secondRowEmbedding y = v ∧ q.r x y)\n\n/-- Glue the middle rows and read connectivity on the two outer rows. -/\nabbrev BrauerMappingProblem.partitionProduct {n : ℕ} (p q : Setoid (Bool × Fin n)) :\n    Setoid (Bool × Fin n) :=\n  Setoid.comap BrauerMappingProblem.outerRowEmbedding\n    (Relation.EqvGen.setoid (BrauerMappingProblem.productEdge p q))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A complete mapping of a monoid $S$ is a bijection $\\alpha:S\\to S$ for which $x\\mapsto x\\alpha(x)$ is also a bijection.",
+      "id": "complete-mapping",
+      "lean_fragment": "def BrauerMappingProblem.HasCompleteMapping {n : ℕ}\n    (allowed : Setoid (Bool × Fin n) → Prop) : Prop :=\n  ∃ α θ : Subtype allowed → Subtype allowed,\n    Function.Bijective α ∧ Function.Bijective θ ∧\n    ∀ x : Subtype allowed,\n      (θ x).val = BrauerMappingProblem.partitionProduct x.val (α x).val",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Determine the positive integers $n$ for which the whole monoid $\\mathcal B_n$ admits a complete mapping, and likewise for $\\mathcal{PB}_n$. The proposed classification is that each monoid admits a complete mapping exactly when $n=1$ or $n\\ge 4$.",
+      "id": "whole-monoid-classification",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n →\n    (BrauerMappingProblem.HasCompleteMapping (BrauerMappingProblem.IsBrauer (n := n)) ↔\n      (n = 1 ∨ 4 ≤ n)) ∧\n    (BrauerMappingProblem.HasCompleteMapping (BrauerMappingProblem.IsPartialBrauer (n := n)) ↔\n      (n = 1 ∨ 4 ≤ n))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-fc0b3b68bc692dea493da05e99e2a9e4012a83b3",
+  "reading": {
+    "en": {
+      "contribution": "The target specifies the two diagram carriers and their gluing product, then states both complete-mapping existence equivalences for every positive degree. The common criterion is degree one or at least four.",
+      "credit": "João Araújo, Wolfram Bentz, Peter J. Cameron, Kevin Hendrey, and Michael Kinyon posed the whole-monoid question in arXiv:2608.25092v1. The fixed TrureTuring declaration AraujoBrauerCompleteMapping.result supplies the positive-degree classifications.",
+      "motivation": "A complete mapping gives a transversal of a finite multiplication table. The question asks which degrees have such a transversal for each of the two families of diagram monoids.",
+      "statement": "For a positive integer $n$, let $\\mathcal B_n$ be the Brauer monoid of partitions of two rows of $n$ vertices into blocks of size two. Let $\\mathcal{PB}_n$ be the partial Brauer monoid, whose blocks have size one or two. To multiply two diagrams, place the first above the second, identify the middle rows pointwise, and restrict the resulting connected components to the two outer rows, discarding empty intersections.\n\nA complete mapping of a monoid $S$ is a bijection $\\alpha:S\\to S$ for which $x\\mapsto x\\alpha(x)$ is also a bijection.\n\nDetermine the positive integers $n$ for which the whole monoid $\\mathcal B_n$ admits a complete mapping, and likewise for $\\mathcal{PB}_n$. The proposed classification is that each monoid admits a complete mapping exactly when $n=1$ or $n\\ge 4$.",
+      "title": "Complete-mapping existence for Brauer and partial Brauer monoids (Araújo et al., Problem 15.11)"
+    },
+    "zh": {
+      "contribution": "冻结目标定义两族图的载体与拼接乘法，对每个正整数阶数分别陈述两族的完全映射存在性充要条件。两者的判据都是阶数等于一或至少为四。",
+      "credit": "João Araújo、Wolfram Bentz、Peter J. Cameron、Kevin Hendrey 和 Michael Kinyon 在 arXiv:2608.25092v1 提出整个幺半群的存在性问题。固定的 TrureTuring 声明 AraujoBrauerCompleteMapping.result 给出两族的正整数阶数分类。",
+      "motivation": "完全映射对应有限乘法表的横截集。论文询问 Brauer 与部分 Brauer 两族图幺半群中，哪些正整数阶数的乘法表拥有这样的横截集。",
+      "statement": "设 $n$ 为正整数。Brauer 幺半群 $\\mathcal B_n$ 的元素是两排各 $n$ 个顶点的集合划分，每个块恰含两个顶点。部分 Brauer 幺半群 $\\mathcal{PB}_n$ 允许含一个或两个顶点的块。两个图相乘时，将第一个图置于第二个图上方，逐点识别中间两排，再按连通分量划分外侧两排的顶点。\n\n幺半群 $S$ 的完全映射是一个双射 $\\alpha:S\\to S$，使得 $x\\mapsto x\\alpha(x)$ 也是双射。\n\n分别确定哪些正整数 $n$ 使整个幺半群 $\\mathcal B_n$ 存在完全映射，以及哪些使整个幺半群 $\\mathcal{PB}_n$ 存在完全映射。待证的分类是，两族幺半群各自存在完全映射当且仅当 $n=1$ 或 $n\\ge 4$。",
+      "title": "Brauer 幺半群与部分 Brauer 幺半群的完全映射存在性（Araújo 等，第 15.11 题）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-051412-1AE0-araujo-brauer-complete-mapping-existence",
+  "review_scope": {
+    "boundary_cases": "The positive-degree domain includes 1, 2, 3 and 4. The classification includes 1 and 4, excludes 2 and 3, and leaves degree zero outside the domain. Components confined to the middle row do not enter the product partition.",
+    "correspondence": {
+      "conclusion": "For each n in scope, the Brauer monoid and the partial Brauer monoid each admit a complete mapping if and only if n equals one or is at least four.",
+      "correspondence": "The setoid classes and the exterior restriction of the three-row generated equivalence relation represent the paper’s diagrams and product. Two bijections and a pointwise equation implement its complete-mapping definition.",
+      "definitions": "Section 1, p. 2 gives α and the orthomorphism x ↦ x · α(x). Section 8.2, pp. 38–39 gives diagram stacking. Problem 15.11 points to [8, §2.2] for the two carriers.",
+      "hypotheses": "The target quantifies over n in the natural numbers with 1 ≤ n. Each family is defined on two rows of n vertices with the corresponding block size rule.",
+      "reviewer": "site-review-pj6HJ357cllgr7iVKbxV9RvX2w6wazbV15EyiYot0WA",
+      "scope": "The target formalizes the whole-monoid existence question in the final sentence. The preceding questions concern classification of individual mappings and the proper factors in ranks two and three.",
+      "source_statement": "The last sentence of Problem 15.11 on p. 61 asks for the degrees for which the whole monoid has a complete mapping, with both diagram monoids named in the opening sentence."
+    },
+    "dependencies": "The frozen Target.lean imports Mathlib and defines the diagram product and complete-mapping existence directly. The source review identifies the paper’s own definitions and treats the fixed TrureTuring declaration as the separately credited proof.",
+    "domains": "The diagrams are partitions of Bool × Fin n and are represented by its setoids. Maps have the chosen full carrier, Brauer or partial Brauer, as both domain and codomain.",
+    "nonvacuity": "At every positive degree pairing each column across the rows gives the identity diagram in each carrier. Partial Brauer also admits singletons, and the classification takes different values at degrees one and two.",
+    "preparer": "site-publication-fc0b3b68bc692dea493da05e99e2a9e4012a83b3",
+    "reviewer": "site-review-pj6HJ357cllgr7iVKbxV9RvX2w6wazbV15EyiYot0WA",
+    "source_sha256": "908233562ce0365c4479f5cba3c70445bb0d89d97e9a83e59a3fe920f04bdbba",
+    "target_digest": "731364d907a2200488ee5f08eaeffb5ad80985b54608817f2887d5e1d376672b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "João Araújo",
+      "Wolfram Bentz",
+      "Peter J. Cameron",
+      "Kevin Hendrey",
+      "Michael Kinyon"
+    ],
+    "locator": "§15, Problem 15.11, final sentence, printed and PDF p. 61.",
+    "path": "README.md",
+    "prior_credit": "Araújo, Bentz, Cameron, Hendrey and Kinyon posed the whole-monoid existence question in arXiv:2608.25092v1. TrureTuring proves both positive-degree classifications in the cited fixed Lean declaration.",
+    "revision": "fc0b3b68bc692dea493da05e99e2a9e4012a83b3",
+    "sha256": "908233562ce0365c4479f5cba3c70445bb0d89d97e9a83e59a3fe920f04bdbba"
+  },
+  "source_digest": "908233562ce0365c4479f5cba3c70445bb0d89d97e9a83e59a3fe920f04bdbba",
+  "sources": {
+    "README.md": {
+      "sha256": "908233562ce0365c4479f5cba3c70445bb0d89d97e9a83e59a3fe920f04bdbba"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nnoncomputable def BrauerMappingProblem.blockSize {n : ℕ}\n    (p : Setoid (Bool × Fin n)) (x : Bool × Fin n) : ℕ :=\n  Nat.card {y : Bool × Fin n // p.r x y}\n\ndef BrauerMappingProblem.IsBrauer {n : ℕ} (p : Setoid (Bool × Fin n)) : Prop :=\n  ∀ x : Bool × Fin n, BrauerMappingProblem.blockSize p x = 2\n\ndef BrauerMappingProblem.IsPartialBrauer {n : ℕ} (p : Setoid (Bool × Fin n)) : Prop :=\n  ∀ x : Bool × Fin n, BrauerMappingProblem.blockSize p x ≤ 2\n\ndef BrauerMappingProblem.firstRowEmbedding {n : ℕ} (x : Bool × Fin n) : Fin 3 × Fin n :=\n  (if x.1 then 1 else 0, x.2)\n\ndef BrauerMappingProblem.secondRowEmbedding {n : ℕ} (x : Bool × Fin n) : Fin 3 × Fin n :=\n  (if x.1 then 2 else 1, x.2)\n\ndef BrauerMappingProblem.outerRowEmbedding {n : ℕ} (x : Bool × Fin n) : Fin 3 × Fin n :=\n  (if x.1 then 2 else 0, x.2)\n\ndef BrauerMappingProblem.productEdge {n : ℕ} (p q : Setoid (Bool × Fin n))\n    (u v : Fin 3 × Fin n) : Prop :=\n  (∃ x y : Bool × Fin n,\n    BrauerMappingProblem.firstRowEmbedding x = u ∧\n    BrauerMappingProblem.firstRowEmbedding y = v ∧ p.r x y) ∨\n  (∃ x y : Bool × Fin n,\n    BrauerMappingProblem.secondRowEmbedding x = u ∧\n    BrauerMappingProblem.secondRowEmbedding y = v ∧ q.r x y)\n\n/-- Glue the middle rows and read connectivity on the two outer rows. -/\nabbrev BrauerMappingProblem.partitionProduct {n : ℕ} (p q : Setoid (Bool × Fin n)) :\n    Setoid (Bool × Fin n) :=\n  Setoid.comap BrauerMappingProblem.outerRowEmbedding\n    (Relation.EqvGen.setoid (BrauerMappingProblem.productEdge p q))\n\n/-- The complete mapping and its orthomorphism are both bijections of the diagram set. -/\ndef BrauerMappingProblem.HasCompleteMapping {n : ℕ}\n    (allowed : Setoid (Bool × Fin n) → Prop) : Prop :=\n  ∃ α θ : Subtype allowed → Subtype allowed,\n    Function.Bijective α ∧ Function.Bijective θ ∧\n    ∀ x : Subtype allowed,\n      (θ x).val = BrauerMappingProblem.partitionProduct x.val (α x).val\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n →\n    (BrauerMappingProblem.HasCompleteMapping (BrauerMappingProblem.IsBrauer (n := n)) ↔\n      (n = 1 ∨ 4 ≤ n)) ∧\n    (BrauerMappingProblem.HasCompleteMapping (BrauerMappingProblem.IsPartialBrauer (n := n)) ↔\n      (n = 1 ∨ 4 ≤ n))\n",
+    "state": "preparing",
+    "target_digest": "731364d907a2200488ee5f08eaeffb5ad80985b54608817f2887d5e1d376672b"
+  },
+  "target_id": "proposition"
+}
