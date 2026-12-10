@@ -9,5 +9,37 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-051412-1AE0-araujo-brauer-complete-mapping-existence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a positive integer $n$, let $\\mathcal B_n$ be the Brauer monoid of partitions of two rows of $n$ vertices into blocks of size two. Let $\\mathcal{PB}_n$ be the partial Brauer monoid, whose blocks have size one or two. To multiply two diagrams, place the first above the second, identify the middle rows pointwise, and restrict the resulting connected components to the two outer rows, discarding empty intersections.\n\nA complete mapping of a monoid $S$ is a bijection $\\alpha:S\\to S$ for which $x\\mapsto x\\alpha(x)$ is also a bijection.\n\nDetermine the positive integers $n$ for which the whole monoid $\\mathcal B_n$ admits a complete mapping, and likewise for $\\mathcal{PB}_n$. The proposed classification is that each monoid admits a complete mapping exactly when $n=1$ or $n\\ge 4$.",
+          "title": "Complete-mapping existence for Brauer and partial Brauer monoids (Araújo et al., Problem 15.11)",
+          "value": "The classification determines exactly which multiplication tables in both families contain a transversal."
+        },
+        "zh": {
+          "statement": "设 $n$ 为正整数。Brauer 幺半群 $\\mathcal B_n$ 的元素是两排各 $n$ 个顶点的集合划分，每个块恰含两个顶点。部分 Brauer 幺半群 $\\mathcal{PB}_n$ 允许含一个或两个顶点的块。两个图相乘时，将第一个图置于第二个图上方，逐点识别中间两排，再按连通分量划分外侧两排的顶点。\n\n幺半群 $S$ 的完全映射是一个双射 $\\alpha:S\\to S$，使得 $x\\mapsto x\\alpha(x)$ 也是双射。\n\n分别确定哪些正整数 $n$ 使整个幺半群 $\\mathcal B_n$ 存在完全映射，以及哪些使整个幺半群 $\\mathcal{PB}_n$ 存在完全映射。待证的分类是，两族幺半群各自存在完全映射当且仅当 $n=1$ 或 $n\\ge 4$。",
+          "title": "Brauer 幺半群与部分 Brauer 幺半群的完全映射存在性（Araújo 等，第 15.11 题）",
+          "value": "这一分类确定了这两族幺半群中哪些乘法表含有横截集。"
+        }
+      },
+      "source": {
+        "authors": [
+          "João Araújo",
+          "Wolfram Bentz",
+          "Peter J. Cameron",
+          "Kevin Hendrey",
+          "Michael Kinyon"
+        ],
+        "locator": "§15, Problem 15.11, final sentence, printed and PDF p. 61.",
+        "path": "README.md",
+        "prior_credit": "Araújo, Bentz, Cameron, Hendrey and Kinyon posed the whole-monoid existence question in arXiv:2608.25092v1. TrureTuring proves both positive-degree classifications in the cited fixed Lean declaration.",
+        "revision": "fc0b3b68bc692dea493da05e99e2a9e4012a83b3",
+        "sha256": "908233562ce0365c4479f5cba3c70445bb0d89d97e9a83e59a3fe920f04bdbba"
+      },
+      "state": "preparing",
+      "target_digest": "731364d907a2200488ee5f08eaeffb5ad80985b54608817f2887d5e1d376672b"
+    }
+  }
 }
